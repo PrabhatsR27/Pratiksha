@@ -516,7 +516,7 @@ function keys(){const w=wait();document.querySelectorAll('#boxes b').forEach((b,
  clearInterval(tick);$('#lock').classList.toggle('wait',w>0);
  if(w>0){const show=()=>{const l=wait();if(!l){keys();return}$('#clock').textContent=new Date(Math.ceil(l/1000)*1000).toISOString().slice(11,19)};show();tick=setInterval(show,1000)}}
 function press(k){if(wait()>0||x_busy)return;if(k=='⌫')code=code.slice(0,-1);else if(k=='✓'){if(code.length==6)x_try();return}else if(code.length<6)code+=k;keys()}
-const CID='843060237773-aa2a557r6miel2kbttacq7h5l3tr18qh.apps.googleusercontent.com',API='https://www.googleapis.com/drive/v3/files';
+const CID='413832526726-ul084oev046e91qfrts61dh179vcu6gk.apps.googleusercontent.com',API='https://www.googleapis.com/drive/v3/files';
 function login(){return new Promise((ok,no)=>{if(!window.google)return no(Error('Check internet and try again'));picking=true;google.accounts.oauth2.initTokenClient({client_id:CID,login_hint:get('email',''),scope:'https://www.googleapis.com/auth/drive.file',callback:r=>{if(r.error)return no(Error('Drive permission not given'));token=r.access_token;texp=Date.now()+(r.expires_in-60)*1000;set('tok',token);set('texp',texp);set('gd','1');ok()},error_callback:()=>no(Error('Login not completed'))}).requestAccessToken({prompt:''})})}
 const api=async(u,o={})=>{const r=await fetch(u,{...o,headers:{...o.headers,Authorization:'Bearer '+token}});if(!r.ok){if(r.status==401){texp=0;set('texp',0)}throw Error('Drive error '+r.status)}return r};
 function soon(){dirtySync=true;clearTimeout(timer2);timer2=setTimeout(()=>{if(Date.now()<texp&&navigator.onLine)sync()},5000)}
